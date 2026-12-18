@@ -1,0 +1,67 @@
+# Sonakshi Industries — Apache / Hostinger LiteSpeed Security, SEO Routing & Caching
+Options -Indexes
+DirectoryIndex index.php
+
+# Block dotfiles, local secrets, logs, SQL dumps, and backups
+<FilesMatch "(^\.|config\.local\.php$|\.log$|\.sql$|\.bak$|\.swp$)">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Security Response Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Gzip Compression for Core Web Vitals
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Static Asset Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/webp "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+    ExpiresByType image/x-icon "access plus 6 months"
+</IfModule>
+
+# Clean SEO URLs & Legacy /beta/ 301 Redirects (Hostinger LiteSpeed + XAMPP compatible)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # 1. Permanent 301 redirects from retired /beta/ paths (domain root)
+    RewriteRule ^beta/login\.php$ /admin/login.php [R=301,L]
+    RewriteRule ^beta/signup\.php$ /admin/signup.php [R=301,L]
+    RewriteRule ^beta/logout\.php$ /admin/logout.php [R=301,L]
+    RewriteRule ^beta/reset-password\.php$ /admin/reset-password.php [R=301,L]
+    RewriteRule ^beta/reset-the-password\.php$ /admin/reset-the-password.php [R=301,L]
+    RewriteRule ^beta/edit\.php$ /admin/profile.php [R=301,L]
+    RewriteRule ^beta/contact\.php$ /contact [R=301,L]
+    RewriteRule ^beta/admin/(.*)$ /admin/$1 [R=301,L,QSA]
+    RewriteRule ^beta/admin/?$ /admin/ [R=301,L]
+    RewriteRule ^beta/?$ / [R=301,L]
+    RewriteRule ^beta/index\.php$ / [R=301,L]
+
+    # 2. Canonical 301 redirect stripping .php on root GET requests (avoids duplicate SEO URLs)
+    RewriteCond %{REQUEST_METHOD} =GET
+    RewriteCond %{THE_REQUEST} \s/(about|services|capabilities|hvac|contact)\.php[\s?] [NC]
+    RewriteRule ^(about|services|capabilities|hvac|contact)\.php$ /$1 [R=301,L,NE]
+
+    # 3. Internally route clean extensionless SEO URLs to PHP scripts
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(about|services|capabilities|hvac|contact)/?$ $1.php [L,QSA]
+</IfModule>

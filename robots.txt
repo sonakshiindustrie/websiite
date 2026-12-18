@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /common/
+Disallow: /include/
+Disallow: /database/
+Disallow: /beta/
+
+Sitemap: https://sonakshi-industries.com/sitemap.xml

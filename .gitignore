@@ -1,0 +1,12 @@
+# Local secrets & environment overrides
+common/config.local.php
+.env
+.env.*
+
+# Runtime uploads & logs
+admin/uploads/*.pdf
+admin/logs/*.log
+
+# OS junk
+.DS_Store
+Thumbs.db

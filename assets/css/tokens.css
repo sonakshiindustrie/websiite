@@ -1,0 +1,184 @@
+/* ==========================================================================
+   Sonakshi Industries — Engineering Drawing Portal Design Tokens
+   Light-first Industrial Precision palette + Dark Mode support (WCAG AA >= 4.5:1)
+   Typography: Fira Sans (UI) + Fira Code (tabular drawing IDs & metrics)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Typography */
+  --font-sans: 'Fira Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Brand — anchored to Sonakshi Industries cobalt-blue gear logo */
+  --color-brand: #0052CC;
+  --color-brand-hover: #003FA3;
+  --color-brand-active: #003385;
+  --color-brand-soft: #EBF3FF;
+  --color-brand-border: #BFDBFE;
+  --color-on-brand: #FFFFFF;
+
+  /* Neutrals (Light Mode) */
+  --color-bg: #F8FAFC;
+  --color-surface: #FFFFFF;
+  --color-surface-subtle: #F1F5F9;
+  --color-surface-hover: #F1F5F9;
+  --color-text: #0F172A;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --color-border: #E2E8F0;
+  --color-border-strong: #CBD5E1;
+
+  /* Semantic Actions */
+  --color-danger: #DC2626;
+  --color-danger-hover: #B91C1C;
+  --color-danger-soft: #FEF2F2;
+  --color-danger-border: #FECACA;
+  --color-success: #047857;
+  --color-success-soft: #ECFDF5;
+  --color-success-border: #A7F3D0;
+  --color-warning: #B45309;
+  --color-warning-soft: #FFFBEB;
+  --color-warning-border: #FDE68A;
+  --color-info: #0369A1;
+  --color-info-soft: #F0F9FF;
+  --color-info-border: #BAE6FD;
+
+  /* Drawing Workflow Status Badges (text / bg / border) */
+  --status-started-fg: #0369A1;
+  --status-started-bg: #E0F2FE;
+  --status-started-dot: #0284C7;
+
+  --status-submitted-fg: #1D4ED8;
+  --status-submitted-bg: #DBEAFE;
+  --status-submitted-dot: #2563EB;
+
+  --status-change-fg: #92400E;
+  --status-change-bg: #FEF3C7;
+  --status-change-dot: #D97706;
+
+  --status-approved-fg: #065F46;
+  --status-approved-bg: #D1FAE5;
+  --status-approved-dot: #059669;
+
+  --status-obsolete-fg: #991B1B;
+  --status-obsolete-bg: #FEE2E2;
+  --status-obsolete-dot: #DC2626;
+
+  /* Focus Ring */
+  --focus-ring: 0 0 0 3px rgba(0, 82, 204, 0.28);
+
+  /* Blueprint Grid Pattern */
+  --blueprint-dot: rgba(15, 23, 42, 0.08);
+
+  /* Layout Dimensions */
+  --sidebar-width: 244px;
+  --topbar-height: 58px;
+
+  /* Dense Dashboard Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+
+  /* Radii */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-pill: 9999px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.05);
+  --shadow-lg: 0 20px 48px rgba(15, 23, 42, 0.18), 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* Motion Curves & Durations (ui-animation) */
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-move: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-press: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  --dur-press: 110ms;
+  --dur-hover: 160ms;
+  --dur-modal-open: 220ms;
+  --dur-modal-close: 150ms;
+  --dur-drawer: 280ms;
+  --dur-toast: 240ms;
+  --dur-icon-swap: 180ms;
+  --dur-text-swap: 140ms;
+
+  /* Z-Index Scale */
+  --z-topbar: 20;
+  --z-sidebar: 30;
+  --z-backdrop: 40;
+  --z-toast: 60;
+}
+
+/* Dark Mode Palette (OLED / Engineering Console) */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-brand: #3B82F6;
+  --color-brand-hover: #60A5FA;
+  --color-brand-active: #2563EB;
+  --color-brand-soft: rgba(59, 130, 246, 0.16);
+  --color-brand-border: rgba(96, 165, 250, 0.35);
+  --color-on-brand: #FFFFFF;
+
+  --color-bg: #0B1220;
+  --color-surface: #131C2E;
+  --color-surface-subtle: #1B273F;
+  --color-surface-hover: #1E2C47;
+  --color-text: #F8FAFC;
+  --color-text-secondary: #CBD5E1;
+  --color-text-muted: #94A3B8;
+  --color-border: #25344E;
+  --color-border-strong: #364B6E;
+
+  --color-danger: #EF4444;
+  --color-danger-hover: #F87171;
+  --color-danger-soft: rgba(239, 68, 68, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.35);
+  --color-success: #34D399;
+  --color-success-soft: rgba(16, 185, 129, 0.15);
+  --color-success-border: rgba(52, 211, 153, 0.35);
+  --color-warning: #FBBF24;
+  --color-warning-soft: rgba(245, 158, 11, 0.15);
+  --color-warning-border: rgba(251, 191, 36, 0.35);
+  --color-info: #38BDF8;
+  --color-info-soft: rgba(56, 189, 248, 0.15);
+  --color-info-border: rgba(56, 189, 248, 0.35);
+
+  --status-started-fg: #7DD3FC;
+  --status-started-bg: rgba(2, 132, 199, 0.22);
+  --status-started-dot: #38BDF8;
+
+  --status-submitted-fg: #93C5FD;
+  --status-submitted-bg: rgba(37, 99, 235, 0.25);
+  --status-submitted-dot: #60A5FA;
+
+  --status-change-fg: #FCD34D;
+  --status-change-bg: rgba(217, 119, 6, 0.22);
+  --status-change-dot: #FBBF24;
+
+  --status-approved-fg: #6EE7B7;
+  --status-approved-bg: rgba(5, 150, 105, 0.22);
+  --status-approved-dot: #34D399;
+
+  --status-obsolete-fg: #FCA5A5;
+  --status-obsolete-bg: rgba(220, 38, 38, 0.22);
+  --status-obsolete-dot: #F87171;
+
+  --focus-ring: 0 0 0 3px rgba(96, 165, 250, 0.38);
+  --blueprint-dot: rgba(148, 163, 184, 0.14);
+
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.6);
+}

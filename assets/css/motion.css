@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Motion Layer (ui-animation compliant)
+   - Composite-only properties: transform, opacity, color, background-color, border-color
+   - Zero `transition: all`, zero layout-property transitions
+   - Hover gated behind @media (hover: hover) and (pointer: fine)
+   - Theme switching suppresses transitions for instant light/dark swap
+   - Full prefers-reduced-motion support (keeps opacity/color feedback)
+   ========================================================================== */
+
+/* Disable transitions cleanly during theme flips */
+[data-theme-switching],
+[data-theme-switching] *,
+[data-theme-switching] *::before,
+[data-theme-switching] *::after {
+  transition: none !important;
+}
+
+/* Interactive Press Feedback (instant feel on :active) */
+.btn {
+  transition: background-color var(--dur-hover) ease,
+              border-color var(--dur-hover) ease,
+              color var(--dur-hover) ease,
+              transform var(--dur-press) var(--ease-press);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.filter-pill,
+.sidebar__link,
+.copy-btn {
+  transition: background-color var(--dur-hover) ease,
+              border-color var(--dur-hover) ease,
+              color var(--dur-hover) ease;
+}
+
+.switch-input {
+  transition: background-color 160ms ease;
+}
+
+.switch-input::after {
+  transition: transform 180ms var(--ease-enter);
+}
+
+.dropzone {
+  transition: border-color 160ms ease,
+              background-color 160ms ease;
+}
+
+/* Hover-only lift/accent strictly for fine-pointer devices */
+@media (hover: hover) and (pointer: fine) {
+  .kpi-card {
+    transition: border-color var(--dur-hover) ease,
+                transform var(--dur-hover) var(--ease-enter);
+  }
+
+  .kpi-card:hover {
+    border-color: var(--color-border-strong);
+    transform: translateY(-1px);
+  }
+}
+
+/* Mobile Sidebar Slide Drawer */
+@media (max-width: 960px) {
+  .sidebar {
+    transition: transform var(--dur-drawer) var(--ease-move);
+  }
+
+  .sidebar-backdrop {
+    transition: opacity var(--dur-drawer) var(--ease-move);
+  }
+}
+
+/* Native <dialog> Modal Entry/Exit (@starting-style + paired backdrop) */
+dialog.modal-dialog {
+  opacity: 0;
+  transform: scale(0.96);
+  transform-origin: center;
+  transition: opacity var(--dur-modal-close) var(--ease-enter),
+              transform var(--dur-modal-close) var(--ease-enter),
+              overlay var(--dur-modal-close) allow-discrete,
+              display var(--dur-modal-close) allow-discrete;
+}
+
+dialog.modal-dialog[open] {
+  opacity: 1;
+  transform: scale(1);
+  transition-duration: var(--dur-modal-open);
+}
+
+@starting-style {
+  dialog.modal-dialog[open] {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
+
+dialog.modal-dialog::backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-modal-close) var(--ease-enter),
+              overlay var(--dur-modal-close) allow-discrete,
+              display var(--dur-modal-close) allow-discrete;
+}
+
+dialog.modal-dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--dur-modal-open);
+}
+
+@starting-style {
+  dialog.modal-dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* Slide-Over PDF Preview Drawer */
+dialog.pdf-drawer {
+  opacity: 0;
+  transform: translateX(32px);
+  transition: opacity var(--dur-modal-close) var(--ease-drawer),
+              transform var(--dur-modal-close) var(--ease-drawer),
+              overlay var(--dur-modal-close) allow-discrete,
+              display var(--dur-modal-close) allow-discrete;
+}
+
+dialog.pdf-drawer[open] {
+  opacity: 1;
+  transform: translateX(0);
+  transition-duration: var(--dur-drawer);
+}
+
+@starting-style {
+  dialog.pdf-drawer[open] {
+    opacity: 0;
+    transform: translateX(32px);
+  }
+}
+
+dialog.pdf-drawer::backdrop {
+  opacity: 0;
+  transition: opacity var(--dur-modal-close) var(--ease-drawer),
+              overlay var(--dur-modal-close) allow-discrete,
+              display var(--dur-modal-close) allow-discrete;
+}
+
+dialog.pdf-drawer[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--dur-drawer);
+}
+
+@starting-style {
+  dialog.pdf-drawer[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* In-Place Copy Icon Swap (ui-animation icon-swap recipe) */
+.t-icon-swap {
+  display: inline-grid;
+  place-items: center;
+}
+
+.t-icon-swap > [data-icon] {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity var(--dur-icon-swap) var(--ease-enter),
+              transform var(--dur-icon-swap) var(--ease-enter);
+}
+
+.t-icon-swap[data-state="a"] > [data-icon="a"],
+.t-icon-swap[data-state="b"] > [data-icon="b"] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Toast Entrance & Exit */
+.toast {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity var(--dur-toast) var(--ease-enter),
+              transform var(--dur-toast) var(--ease-enter);
+}
+
+@starting-style {
+  .toast {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+.toast.is-leaving {
+  opacity: 0;
+  transform: translateY(6px);
+  transition-duration: 150ms;
+}
+
+/* Reduced Motion: strip spatial travel while preserving color/opacity cues */
+@media (prefers-reduced-motion: reduce) {
+  .btn:active,
+  .kpi-card:hover {
+    transform: none;
+  }
+
+  dialog.modal-dialog,
+  dialog.modal-dialog[open],
+  dialog.pdf-drawer,
+  dialog.pdf-drawer[open],
+  .toast,
+  .toast.is-leaving,
+  .t-icon-swap > [data-icon] {
+    transform: none !important;
+    transition-duration: 80ms !important;
+  }
+
+  .sidebar {
+    transition-duration: 1ms !important;
+  }
+}

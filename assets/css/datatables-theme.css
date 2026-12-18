@@ -1,0 +1,153 @@
+/* ==========================================================================
+   DataTables 2.x Custom Industrial Precision Theme (Light + Dark)
+   Replaces conflicting Bootstrap 4/5 DataTables stylesheets
+   ========================================================================== */
+
+div.dt-container {
+  color: var(--color-text);
+  font-size: 0.85rem;
+}
+
+div.dt-container div.dt-layout-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin: 0 0 var(--space-3);
+  padding: 0;
+  background: transparent;
+  border: none;
+}
+
+div.dt-container div.dt-layout-row:last-child {
+  margin: var(--space-4) 0 0;
+}
+
+div.dt-container .dt-search {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.82rem;
+}
+
+div.dt-container .dt-search input,
+div.dt-container .dt-length select {
+  min-height: 34px;
+  padding: 4px 10px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.84rem;
+}
+
+div.dt-container .dt-search input:focus,
+div.dt-container .dt-length select:focus {
+  outline: none;
+  border-color: var(--color-brand);
+  box-shadow: var(--focus-ring);
+}
+
+/* Export Buttons (Copy / Excel / PDF) */
+div.dt-buttons {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+div.dt-buttons > .dt-button,
+div.dt-buttons > button.dt-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-strong) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text) !important;
+  font-size: 0.8rem !important;
+  font-weight: 600;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+div.dt-buttons > .dt-button:hover:not(.disabled),
+div.dt-buttons > button.dt-button:hover:not(.disabled) {
+  background: var(--color-surface-hover) !important;
+  border-color: var(--color-brand) !important;
+  color: var(--color-brand) !important;
+}
+
+/* Table overrides */
+table.dataTable {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+table.dataTable thead th,
+table.dataTable thead td {
+  border-bottom: 1px solid var(--color-border-strong) !important;
+  color: var(--color-text-muted);
+  background: var(--color-surface-subtle);
+}
+
+table.dataTable tbody td,
+table.dataTable tbody th {
+  border-top: none !important;
+  border-bottom: 1px solid var(--color-border) !important;
+  color: var(--color-text);
+}
+
+table.dataTable.hover > tbody > tr:hover > *,
+table.dataTable.display > tbody > tr:hover > * {
+  box-shadow: none !important;
+  background-color: var(--color-surface-hover) !important;
+}
+
+/* Pagination */
+div.dt-container .dt-info {
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}
+
+div.dt-container .dt-paging {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+div.dt-container .dt-paging .dt-paging-button {
+  min-width: 32px;
+  height: 32px;
+  padding: 0 8px !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: var(--radius-sm) !important;
+  background: var(--color-surface) !important;
+  color: var(--color-text-secondary) !important;
+  font-size: 0.8rem;
+  font-weight: 600;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+div.dt-container .dt-paging .dt-paging-button.current,
+div.dt-container .dt-paging .dt-paging-button.current:hover {
+  background: var(--color-brand) !important;
+  border-color: var(--color-brand) !important;
+  color: var(--color-on-brand) !important;
+}
+
+div.dt-container .dt-paging .dt-paging-button:hover:not(.disabled):not(.current) {
+  background: var(--color-surface-hover) !important;
+  color: var(--color-text) !important;
+}
+
+div.dt-container .dt-paging .dt-paging-button.disabled {
+  opacity: 0.45;
+  cursor: not-allowed !important;
+}
